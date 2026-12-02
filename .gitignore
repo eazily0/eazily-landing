@@ -10,3 +10,6 @@ assets/config.js
 !.dev.vars.example
 .env*
 !.env.example
+.tmp/
+__pycache__/
+*.pyc

@@ -1,0 +1,212 @@
+[
+  {
+    "name": "eazily-bhopal-hero-banner",
+    "group": "hero",
+    "png": "assets/images/hero/eazily-bhopal-hero-banner.png",
+    "webp": "assets/images/hero/eazily-bhopal-hero-banner.webp",
+    "width": 1672,
+    "height": 941,
+    "pngBytes": 2024023,
+    "webpBytes": 105206
+  },
+  {
+    "name": "business-consultant",
+    "group": "people",
+    "png": "assets/images/people/business-consultant.png",
+    "webp": "assets/images/people/business-consultant.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 312477,
+    "webpBytes": 38286
+  },
+  {
+    "name": "eazily-brand-ambassador",
+    "group": "people",
+    "png": "assets/images/people/eazily-brand-ambassador.png",
+    "webp": "assets/images/people/eazily-brand-ambassador.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 431625,
+    "webpBytes": 58306
+  },
+  {
+    "name": "home-services-handyman",
+    "group": "people",
+    "png": "assets/images/people/home-services-handyman.png",
+    "webp": "assets/images/people/home-services-handyman.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 316775,
+    "webpBytes": 47080
+  },
+  {
+    "name": "influencer-with-phone-gimbal",
+    "group": "people",
+    "png": "assets/images/people/influencer-with-phone-gimbal.png",
+    "webp": "assets/images/people/influencer-with-phone-gimbal.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 442480,
+    "webpBytes": 65302
+  },
+  {
+    "name": "ac-technician",
+    "group": "people",
+    "png": "assets/images/people/ac-technician.png",
+    "webp": "assets/images/people/ac-technician.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 389974,
+    "webpBytes": 54796
+  },
+  {
+    "name": "customer-support-agent",
+    "group": "people",
+    "png": "assets/images/people/customer-support-agent.png",
+    "webp": "assets/images/people/customer-support-agent.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 345585,
+    "webpBytes": 43054
+  },
+  {
+    "name": "customer-using-app",
+    "group": "people",
+    "png": "assets/images/people/customer-using-app.png",
+    "webp": "assets/images/people/customer-using-app.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 345478,
+    "webpBytes": 49528
+  },
+  {
+    "name": "electrician",
+    "group": "people",
+    "png": "assets/images/people/electrician.png",
+    "webp": "assets/images/people/electrician.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 362217,
+    "webpBytes": 45932
+  },
+  {
+    "name": "home-cleaning-specialist",
+    "group": "people",
+    "png": "assets/images/people/home-cleaning-specialist.png",
+    "webp": "assets/images/people/home-cleaning-specialist.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 362261,
+    "webpBytes": 52272
+  },
+  {
+    "name": "legal-consultant",
+    "group": "people",
+    "png": "assets/images/people/legal-consultant.png",
+    "webp": "assets/images/people/legal-consultant.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 419697,
+    "webpBytes": 67640
+  },
+  {
+    "name": "loan-advisor",
+    "group": "people",
+    "png": "assets/images/people/loan-advisor.png",
+    "webp": "assets/images/people/loan-advisor.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 384924,
+    "webpBytes": 59586
+  },
+  {
+    "name": "makeup-artist",
+    "group": "people",
+    "png": "assets/images/people/makeup-artist.png",
+    "webp": "assets/images/people/makeup-artist.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 354483,
+    "webpBytes": 51952
+  },
+  {
+    "name": "moving-crew-member",
+    "group": "people",
+    "png": "assets/images/people/moving-crew-member.png",
+    "webp": "assets/images/people/moving-crew-member.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 366486,
+    "webpBytes": 62050
+  },
+  {
+    "name": "plumber",
+    "group": "people",
+    "png": "assets/images/people/plumber.png",
+    "webp": "assets/images/people/plumber.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 385720,
+    "webpBytes": 51982
+  },
+  {
+    "name": "service-partner",
+    "group": "people",
+    "png": "assets/images/people/service-partner.png",
+    "webp": "assets/images/people/service-partner.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 389599,
+    "webpBytes": 53258
+  },
+  {
+    "name": "video-content-creator",
+    "group": "people",
+    "png": "assets/images/people/video-content-creator.png",
+    "webp": "assets/images/people/video-content-creator.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 465312,
+    "webpBytes": 90642
+  },
+  {
+    "name": "app-download-phone",
+    "group": "services",
+    "png": "assets/images/services/app-download-phone.png",
+    "webp": "assets/images/services/app-download-phone.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 169289,
+    "webpBytes": 21588
+  },
+  {
+    "name": "loans-house-and-coins",
+    "group": "services",
+    "png": "assets/images/services/loans-house-and-coins.png",
+    "webp": "assets/images/services/loans-house-and-coins.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 437830,
+    "webpBytes": 77380
+  },
+  {
+    "name": "partner-onboarding-toolkit",
+    "group": "services",
+    "png": "assets/images/services/partner-onboarding-toolkit.png",
+    "webp": "assets/images/services/partner-onboarding-toolkit.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 439565,
+    "webpBytes": 67928
+  },
+  {
+    "name": "transportation-moving-truck-and-boxes",
+    "group": "services",
+    "png": "assets/images/services/transportation-moving-truck-and-boxes.png",
+    "webp": "assets/images/services/transportation-moving-truck-and-boxes.webp",
+    "width": 627,
+    "height": 627,
+    "pngBytes": 327638,
+    "webpBytes": 51492
+  }
+]

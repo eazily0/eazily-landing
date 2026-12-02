@@ -11,3 +11,19 @@ node_modules
 .git
 .DS_Store
 .npmrc
+
+# Authoring and test files are not public website assets.
+/src
+/scripts
+/db
+/docs
+/.tmp
+/README.md
+/DESIGN.md
+/PRODUCT.md
+/package-lock.json
+/eazily-landing-site.zip
+/.github
+/.gitignore
+/.assetsignore
+/wrangler.jsonc

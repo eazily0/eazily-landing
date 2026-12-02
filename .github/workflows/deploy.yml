@@ -3,11 +3,18 @@ name: Deploy to Cloudflare
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eazily-landing-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: env.CLOUDFLARE_API_TOKEN != ''
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || 'b96d1e9dfff12a811d6fa03796c39c7a' }}
@@ -18,7 +25,26 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+
+      - name: Prepare optional browser configuration
+        run: |
+          if [ ! -f assets/config.js ]; then
+            printf '%s\n' 'window.EAZILY_CONFIG = null;' > assets/config.js
+          fi
+
+      - name: Build and verify homepage
+        run: |
+          python scripts/build-site.py
+          node scripts/search-test.cjs
+          node scripts/components-test.cjs
+          python scripts/site-integrity-test.py
 
       - name: Deploy static site
+        if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@latest deploy
+
+      - name: Report missing deployment credentials
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: |
+          echo "::warning::Homepage checks passed, but Cloudflare deployment was skipped. Configure CLOUDFLARE_API_TOKEN to enable automatic deploys."
