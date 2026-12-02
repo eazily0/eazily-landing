@@ -27,7 +27,7 @@ class Element {
   contains(target) { return target === this; }
 }
 function fixture() {
-  const ids = Object.fromEntries(['service-search','service-query','search-results','clear-search','services','loans','transportation','consultation','influencers','waitlist-form','waitlist-note','waitlist-email','mobile-menu','year'].map(id => [id, new Element()]));
+  const ids = Object.fromEntries(['service-search','service-query','search-results','clear-search','services','loans','transportation','consultation','influencers','waitlist-form','waitlist-note','waitlist-email','waitlist-privacy','waitlist-policy','waitlist-unavailable','mobile-menu','year'].map(id => [id, new Element()]));
   const cards = ['AC Service','Electrician','Plumber','Deep Cleaning','Refrigerator Repair'].map(title => {
     const card = new Element();
     card.children.h3 = new Element(title);
@@ -39,12 +39,18 @@ function fixture() {
   });
   const filterGroup = new Element();
   const toggle = new Element();
+  const dropdown = new Element();
+  dropdown.children.summary = new Element();
+  const searchTrigger = new Element();
   ids['mobile-menu'].hidden = true;
   ids['waitlist-form'].children.button = new Element();
   ids['waitlist-email'].value = 'person@example.com';
+  ids['waitlist-privacy'].hidden = true;
+  ids['waitlist-policy'].hidden = true;
+  ids['waitlist-unavailable'].hidden = true;
   const document = new Element();
   document.getElementById = id => ids[id];
-  document.querySelector = selector => selector.startsWith('#') ? ids[selector.slice(1)] : ({ '.menu-toggle': toggle, '.service-filters': filterGroup }[selector] || null);
+  document.querySelector = selector => selector.startsWith('#') ? ids[selector.slice(1)] : ({ '.menu-toggle': toggle, '.service-filters': filterGroup, '.services-dropdown': dropdown, '[data-focus-search]': searchTrigger }[selector] || null);
   document.querySelectorAll = selector => ({ '.service-card': cards, '[data-filter]': filters, 'a[href="#services"]': [] }[selector] || []);
   let writes = 0;
   const window = {
@@ -52,7 +58,7 @@ function fixture() {
     setTimeout: () => 1, clearTimeout() {},
     fetch: async () => { writes++; return { ok: true }; },
   };
-  return { ids, cards, filters, document, window, toggle, writes: () => writes };
+  return { ids, cards, filters, document, window, toggle, dropdown, searchTrigger, writes: () => writes };
 }
 (async () => {
   const { initializeServiceDiscovery } = await load('service-discovery.js');
@@ -85,17 +91,32 @@ function fixture() {
   check(navigation.toggle.attributes['aria-expanded'] === 'true', 'Menu expansion is exposed');
   await navigation.document.fire('keydown', { key: 'Escape' });
   check(navigation.ids['mobile-menu'].hidden && navigation.toggle.focused, 'Escape closes and restores focus');
+  navigation.dropdown.open = true;
+  await navigation.document.fire('keydown', { key: 'Escape' });
+  check(!navigation.dropdown.open && navigation.dropdown.children.summary.focused, 'Escape closes services dropdown and restores focus');
+  navigation.dropdown.open = true;
+  await navigation.dropdown.fire('click', { target: { closest: () => ({}) } });
+  check(!navigation.dropdown.open, 'Selecting a services destination closes dropdown');
+  navigation.dropdown.open = true;
+  await navigation.document.fire('click', { target: new Element() });
+  check(!navigation.dropdown.open, 'Outside click closes dropdown');
+  await navigation.searchTrigger.fire('click');
+  check(navigation.ids['service-query'].focused && navigation.ids['service-search'].scrolled, 'Header search focuses and reveals the service input');
 
   const { initializeWaitlist, getWaitlistConfiguration } = await load('waitlist-signup.js');
   check(getWaitlistConfiguration(null) === null, 'Missing configuration rejected');
   check(getWaitlistConfiguration({ supabaseUrl: 'https://YOUR-PROJECT.supabase.co', supabaseAnonKey: 'YOUR_KEY' }) === null, 'Placeholders rejected');
   check(getWaitlistConfiguration({ supabaseUrl: 'javascript:alert(1)', supabaseAnonKey: 'key' }) === null, 'Non-HTTPS endpoint rejected');
-  const signup = fixture();
+  let signup = fixture();
   initializeWaitlist(signup.document, signup.window);
-  await signup.ids['waitlist-form'].fire('submit');
-  check(signup.writes() === 0, 'Unconfigured signup makes no request');
-  check(!signup.ids['waitlist-form'].hidden && signup.ids['waitlist-note'].textContent.includes('not been saved'), 'Missing configuration never shows false success');
-  signup.window.EAZILY_CONFIG = { supabaseUrl: 'https://example.supabase.co', supabaseAnonKey: 'test-public-key' };
+  check(signup.ids['waitlist-form'].hidden && !signup.ids['waitlist-unavailable'].hidden, 'Missing privacy URL keeps form hidden and offers email contact');
+  check(signup.ids['waitlist-unavailable'].focused, 'Email fallback receives focus');
+  const signupReady = fixture();
+  signupReady.window.EAZILY_CONFIG = { supabaseUrl: 'https://example.supabase.co', supabaseAnonKey: 'test-public-key', waitlistPrivacyUrl: 'https://example.com/privacy' };
+  initializeWaitlist(signupReady.document, signupReady.window);
+  check(!signupReady.ids['waitlist-form'].hidden, 'Privacy URL enables the signup form');
+  check(!signupReady.ids['waitlist-privacy'].hidden && signupReady.ids['waitlist-policy'].href === 'https://example.com/privacy', 'Privacy link is revealed with an HTTPS URL');
+  signup = signupReady;
   signup.window.fetch = async () => { throw new Error('offline'); };
   await signup.ids['waitlist-form'].fire('submit');
   check(!signup.ids['waitlist-form'].hidden && signup.ids['waitlist-note'].textContent.includes('could not be saved'), 'Network failure retains form');

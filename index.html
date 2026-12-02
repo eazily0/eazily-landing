@@ -30,6 +30,8 @@
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/eazily-unslop.css" />
+    <link rel="stylesheet" href="assets/css/first-screen.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -58,33 +60,51 @@
   <symbol id="icon-fridge" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 5v2m0 7v3"/></symbol>
   <symbol id="icon-washer" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 6h1m3 0h6"/></symbol>
   <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13Z"/></symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+  <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m2-18a4 4 0 0 1 0 8m1 3a7 7 0 0 1 3 7"/></symbol>
+  <symbol id="icon-city" viewBox="0 0 24 24"><path d="M3 21V7h6V3h6v8h6v10ZM7 10h1m-1 4h1m-1 4h1m4-12h1m-1 4h1m-1 4h1m-1 4h1m4-4h1m-1 4h1"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1Z"/></symbol>
 </svg>
 
     <header class="site-header" id="top">
   <div class="container site-header__inner">
-    <a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" /></a>
+    <a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" loading="lazy" /></a>
     <nav class="desktop-navigation" aria-label="Main navigation">
       <a class="is-current" href="#top" aria-current="page">Home</a>
-      <a href="#categories">Services</a>
+      <details class="services-dropdown">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+        <div class="services-dropdown__panel">
+          <a href="#categories">All service categories</a>
+          <a href="#services">Home Services</a>
+          <a href="#loans">Loans</a>
+          <a href="#transportation">Transportation</a>
+          <a href="#consultation">Consultation</a>
+          <a href="#influencers">Influencer Marketing</a>
+        </div>
+      </details>
       <a href="#loans">Loans</a>
-      <a href="#transportation">Moving</a>
+      <a href="#transportation">Transportation</a>
       <a href="#consultation">Consultation</a>
-      <a href="#influencers">For brands</a>
-      <a href="#professionals">For professionals</a>
+      <a href="#influencers">Influencers</a>
+      <a href="#professionals">For Professionals</a>
     </nav>
     <div class="site-header__actions">
-      <a class="staff-login" href="https://admin.eazily.online">Staff login</a>
-      <a class="button button--primary button--compact" href="#app"><span class="label-wide">Get launch updates</span><span class="label-narrow">App updates</span></a>
+      <a class="header-search" href="#service-query" data-focus-search aria-label="Search for a service"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></a>
+      <a class="button header-customer-access" href="#app"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>Customer app <small>Coming soon</small></span></a>
+      <a class="button button--primary button--compact header-download" href="#app">Get launch updates</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
   <nav class="mobile-navigation" id="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="#categories">All services</a><a href="#services">Home services</a>
-    <a href="#loans">Loans</a><a href="#transportation">Moving</a>
-    <a href="#consultation">Consultation</a><a href="#influencers">For brands</a>
-    <a href="#professionals">For professionals</a><a href="#faq">Common questions</a>
-    <a href="https://admin.eazily.online">Staff login</a><a href="#contact">Contact</a>
+    <a href="#loans">Loans</a><a href="#transportation">Transportation</a>
+    <a href="#consultation">Consultation</a><a href="#influencers">Influencers</a>
+    <a href="#professionals">For Professionals</a><a href="#faq">Common questions</a>
+    <a href="#app">Customer app (coming soon)</a><a href="#app">Get launch updates</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <noscript><nav class="no-script-navigation" aria-label="Services navigation without JavaScript"><a href="#services">Home Services</a><a href="#loans">Loans</a><a href="#transportation">Transportation</a><a href="#consultation">Consultation</a><a href="#influencers">Influencers</a><a href="#professionals">For Professionals</a><a href="#app">Customer app (coming soon)</a><a href="#contact">Contact</a></nav></noscript>
 </header>
 
     <main id="main">
@@ -96,33 +116,49 @@
   </picture>
   <div class="container hero__inner">
     <div class="hero__copy">
-      <h1 id="hero-heading">All your everyday needs.<br />One trusted platform.</h1>
-      <p class="hero__description">A little help at home. A big move ahead. Find the right services, advice, and opportunities with Eazily.</p>
+      <p class="hero__local-pill">Starting in Bhopal</p>
+      <h1 id="hero-heading">All Your Everyday Needs,<br />One Trusted Platform</h1>
+      <p class="hero__description">Home services, moving, loans, expert advice, and creator campaigns. Tell the Eazily team what you need.</p>
       <form class="service-search" id="service-search" role="search" action="#services">
-        <div class="service-search__location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span>Bhopal, MP</span></div>
-        <div class="service-search__field"><label for="service-query">What do you need help with?</label><input id="service-query" name="q" type="search" placeholder="AC repair, moving, loans…" maxlength="100" /></div>
-        <button class="button button--primary" type="submit">Search <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></button>
+        <div class="service-search__location">
+          <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <span>Bhopal, MP</span>
+        </div>
+        <div class="service-search__field"><label class="visually-hidden" for="service-query">Search services, loans, movers, or consultation</label><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="service-query" name="q" type="search" placeholder="Try AC repair, moving, or loans" maxlength="100" /></div>
+        <button class="button button--primary" type="submit">Search <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
       </form>
-      <div class="hero__suggestions"><span>Popular:</span><a href="#services" data-search-term="AC repair">AC repair</a><a href="#services" data-search-term="plumbing">Plumbing</a><a href="#transportation">Packers &amp; movers</a></div>
-      <div class="hero__reassurance"><span><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> Verified partners</span><span><svg class="icon" aria-hidden="true"><use href="#icon-rupee"/></svg> Clear pricing</span><span><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg> Human support</span></div>
+      <div class="hero__reassurance">
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg> Reviewed partner profiles</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Send an enquiry</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-rupee"/></svg> Quote before work starts</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg> Talk to the team</span>
+      </div>
+    </div>
+    <div class="hero__chips" aria-label="Local services and enquiries">
+      <span class="hero-chip hero-chip--location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Bhopal</span>
+      <span class="hero-chip hero-chip--first"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Everyday services</span>
+      <span class="hero-chip hero-chip--second"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Multiple solutions</span>
+      <span class="hero-chip hero-chip--third"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Enquire with the team</span>
     </div>
   </div>
 </section>
 
       <section class="section section--categories" id="categories" aria-labelledby="categories-heading">
   <div class="container">
-    <div class="section-heading section-heading--inline"><div><h2 id="categories-heading">What can Eazily help you with?</h2><p>Five ways to make your everyday a little easier.</p></div><a class="text-link" href="#services">Explore services <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a></div>
+    <div class="section-heading"><h2 id="categories-heading">Choose What You Need Today?</h2></div>
     <div class="category-grid">
-      <a class="category-card category-card--home" href="#services"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-home"/></svg><h3>Home<br />services</h3><p>Repairs, care<br />&amp; everyday fixes</p><span class="round-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/home-services-handyman.webp" type="image/webp"/><img src="assets/images/people/home-services-handyman.png" width="628" height="628" alt="" loading="lazy"/></picture></a>
-      <a class="category-card category-card--loans" href="#loans"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-coins"/></svg><h3>Loans</h3><p>For your plans,<br />big and small</p><span class="round-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/services/loans-house-and-coins.webp" type="image/webp"/><img src="assets/images/services/loans-house-and-coins.png" width="628" height="628" alt="" loading="lazy"/></picture></a>
-      <a class="category-card category-card--moving" href="#transportation"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-truck"/></svg><h3>Moving &amp;<br />transport</h3><p>Pack up.<br />Move forward.</p><span class="round-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/services/transportation-moving-truck-and-boxes.webp" type="image/webp"/><img src="assets/images/services/transportation-moving-truck-and-boxes.png" width="628" height="628" alt="" loading="lazy"/></picture></a>
-      <a class="category-card category-card--advice" href="#consultation"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-headset"/></svg><h3>Expert<br />consultation</h3><p>Good advice.<br />Clearer decisions.</p><span class="round-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/business-consultant.webp" type="image/webp"/><img src="assets/images/people/business-consultant.png" width="628" height="628" alt="" loading="lazy"/></picture></a>
-      <a class="category-card category-card--brands" href="#influencers"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-megaphone"/></svg><h3>Influencer<br />marketing</h3><p>Your brand.<br />A bigger story.</p><span class="round-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/influencer-with-phone-gimbal.webp" type="image/webp"/><img src="assets/images/people/influencer-with-phone-gimbal.png" width="628" height="628" alt="" loading="lazy"/></picture></a>
+      <a class="category-card category-card--home" href="#services"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-home"/></svg><h3>Home<br />Services</h3><p>Electrician, Plumber,<br />AC Repair &amp; More</p><span class="round-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/home-services-handyman.webp" type="image/webp"/><img src="assets/images/people/home-services-handyman.png" width="627" height="627" alt="" loading="lazy"/></picture></a>
+      <a class="category-card category-card--loans" href="#loans"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-coins"/></svg><h3>Loans</h3><p>Personal, Home,<br />Business &amp; More</p><span class="round-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/services/loans-house-and-coins.webp" type="image/webp"/><img src="assets/images/services/loans-house-and-coins.png" width="627" height="627" alt="" loading="lazy"/></picture></a>
+      <a class="category-card category-card--moving" href="#transportation"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-truck"/></svg><h3>Transportation</h3><p>Packers &amp; Movers,<br />Local &amp; Outstation</p><span class="round-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/services/transportation-moving-truck-and-boxes.webp" type="image/webp"/><img src="assets/images/services/transportation-moving-truck-and-boxes.png" width="627" height="627" alt="" loading="lazy"/></picture></a>
+      <a class="category-card category-card--advice" href="#consultation"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-headset"/></svg><h3>Consultation</h3><p>Legal, Tax, Finance,<br />Business &amp; More</p><span class="round-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/business-consultant.webp" type="image/webp"/><img src="assets/images/people/business-consultant.png" width="627" height="627" alt="" loading="lazy"/></picture></a>
+      <a class="category-card category-card--brands" href="#influencers"><svg class="icon category-card__icon" aria-hidden="true"><use href="#icon-megaphone"/></svg><h3>Influencer<br />Marketing</h3><p>Brand Promotion,<br />Reels, Posts &amp; Campaigns</p><span class="round-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"/></svg></span><picture><source srcset="assets/images/people/influencer-with-phone-gimbal.webp" type="image/webp"/><img src="assets/images/people/influencer-with-phone-gimbal.png" width="627" height="627" alt="" loading="lazy"/></picture></a>
     </div>
-    <div class="assurance-strip">
-      <div><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span><b>Know who you’re choosing</b><small>Reviewed partner profiles</small></span></div>
-      <div><svg class="icon" aria-hidden="true"><use href="#icon-rupee"/></svg><span><b>Know what to expect</b><small>Discuss the scope and quote</small></span></div>
-      <div><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg><span><b>A team you can talk to</b><small>Help with your next step</small></span></div>
+    <!-- Hidden until the owner supplies sourced figures. Do not copy mockup numbers. -->
+    <div class="stats-band" id="platform-stats" aria-label="Eazily platform statistics" hidden>
+      <div class="stats-band__item"><span class="stats-band__icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"/></svg></span><p><b data-stat="happy-customers"><!-- REAL DATA --></b><span>Happy Customers</span></p></div>
+      <div class="stats-band__item"><span class="stats-band__icon"><svg class="icon" aria-hidden="true"><use href="#icon-tool"/></svg></span><p><b data-stat="partner-profiles"><!-- REAL DATA --></b><span>Partner Profiles</span></p></div>
+      <div class="stats-band__item"><span class="stats-band__icon"><svg class="icon" aria-hidden="true"><use href="#icon-city"/></svg></span><p><b data-stat="cities"><!-- REAL DATA --></b><span>Cities &amp; Growing</span></p></div>
+      <div class="stats-band__item"><span class="stats-band__icon"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span><p><b data-stat="customer-rating"><!-- REAL DATA --></b><span>Customer Rating</span></p></div>
     </div>
   </div>
 </section>
@@ -144,19 +180,25 @@
     </div>
     <div class="search-feedback"><p id="search-results" role="status" hidden></p><button class="text-button" id="clear-search" type="button" hidden>Show all services</button></div>
     <ul class="services-grid">
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"/></svg><div><h3>AC Service</h3><p>Servicing, repair &amp; installation</p></div><a href="mailto:contact@eazily.online?subject=AC%20service%20enquiry" aria-label="Enquire about AC service"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg><div><h3>Electrician</h3><p>Wiring, fittings &amp; repairs</p></div><a href="mailto:contact@eazily.online?subject=Electrician%20enquiry" aria-label="Enquire about an electrician"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-tool"/></svg><div><h3>Plumber</h3><p>Leaks, taps &amp; fixtures</p></div><a href="mailto:contact@eazily.online?subject=Plumbing%20enquiry" aria-label="Enquire about plumbing"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-tool"/></svg><div><h3>Carpenter</h3><p>Furniture &amp; woodwork</p></div><a href="mailto:contact@eazily.online?subject=Carpenter%20enquiry" aria-label="Enquire about carpentry"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-paint"/></svg><div><h3>Painter</h3><p>Interior &amp; exterior painting</p></div><a href="mailto:contact@eazily.online?subject=Painting%20enquiry" aria-label="Enquire about painting"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg><div><h3>Deep Cleaning</h3><p>Care for every corner</p></div><a href="mailto:contact@eazily.online?subject=Deep%20cleaning%20enquiry" aria-label="Enquire about deep cleaning"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><div><h3>Mobile Repair</h3><p>Screen &amp; hardware fixes</p></div><a href="mailto:contact@eazily.online?subject=Mobile%20repair%20enquiry" aria-label="Enquire about mobile repair"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"/></svg><div><h3>Computer Repair</h3><p>Laptop &amp; desktop care</p></div><a href="mailto:contact@eazily.online?subject=Computer%20repair%20enquiry" aria-label="Enquire about computer repair"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"/></svg><div><h3>TV Repair</h3><p>Repair &amp; wall mounting</p></div><a href="mailto:contact@eazily.online?subject=TV%20repair%20enquiry" aria-label="Enquire about TV repair"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-fridge"/></svg><div><h3>Refrigerator Repair</h3><p>Cooling &amp; appliance care</p></div><a href="mailto:contact@eazily.online?subject=Refrigerator%20repair%20enquiry" aria-label="Enquire about refrigerator repair"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-washer"/></svg><div><h3>Washing Machine Repair</h3><p>Washer service &amp; repair</p></div><a href="mailto:contact@eazily.online?subject=Washing%20machine%20repair%20enquiry" aria-label="Enquire about washing machine repair"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
-      <li class="service-card"><svg class="icon" aria-hidden="true"><use href="#icon-drop"/></svg><div><h3>RO Technician</h3><p>Purifiers &amp; filter care</p></div><a href="mailto:contact@eazily.online?subject=RO%20service%20enquiry" aria-label="Enquire about water purifier service"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=AC%20service%20enquiry" aria-label="Enquire about AC service"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"/></svg><div><h3>AC Service</h3><p>Servicing, repair &amp; installation</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Electrician%20enquiry" aria-label="Enquire about an electrician"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg><div><h3>Electrician</h3><p>Wiring, fittings &amp; repairs</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Plumbing%20enquiry" aria-label="Enquire about plumbing"><svg class="icon" aria-hidden="true"><use href="#icon-tool"/></svg><div><h3>Plumber</h3><p>Leaks, taps &amp; fixtures</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Carpenter%20enquiry" aria-label="Enquire about carpentry"><svg class="icon" aria-hidden="true"><use href="#icon-tool"/></svg><div><h3>Carpenter</h3><p>Furniture &amp; woodwork</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Painting%20enquiry" aria-label="Enquire about painting"><svg class="icon" aria-hidden="true"><use href="#icon-paint"/></svg><div><h3>Painter</h3><p>Interior &amp; exterior painting</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Deep%20cleaning%20enquiry" aria-label="Enquire about deep cleaning"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg><div><h3>Deep Cleaning</h3><p>Care for every corner</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Mobile%20repair%20enquiry" aria-label="Enquire about mobile repair"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><div><h3>Mobile Repair</h3><p>Screen &amp; hardware fixes</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Computer%20repair%20enquiry" aria-label="Enquire about computer repair"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"/></svg><div><h3>Computer Repair</h3><p>Laptop &amp; desktop care</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=TV%20repair%20enquiry" aria-label="Enquire about TV repair"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"/></svg><div><h3>TV Repair</h3><p>Repair &amp; wall mounting</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Refrigerator%20repair%20enquiry" aria-label="Enquire about refrigerator repair"><svg class="icon" aria-hidden="true"><use href="#icon-fridge"/></svg><div><h3>Refrigerator Repair</h3><p>Cooling &amp; appliance care</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=Washing%20machine%20repair%20enquiry" aria-label="Enquire about washing machine repair"><svg class="icon" aria-hidden="true"><use href="#icon-washer"/></svg><div><h3>Washing Machine Repair</h3><p>Washer service &amp; repair</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
+      <li class="service-card"><a class="service-card__link" href="mailto:contact@eazily.online?subject=RO%20service%20enquiry" aria-label="Enquire about water purifier service"><svg class="icon" aria-hidden="true"><use href="#icon-drop"/></svg><div><h3>RO Technician</h3><p>Purifiers &amp; filter care</p></div><span class="service-card__action" aria-hidden="true">Enquire <svg class="icon"><use href="#icon-arrow-up-right"/></svg></span></a></li>
     </ul>
+    <div class="assurance-strip">
+  <div><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span><b>Know who you’re choosing</b><small>Reviewed partner profiles</small></span></div>
+  <div><svg class="icon" aria-hidden="true"><use href="#icon-rupee"/></svg><span><b>Know what to expect</b><small>Discuss the scope and quote</small></span></div>
+  <div><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg><span><b>A team you can talk to</b><small>Help with your next step</small></span></div>
+</div>
+
   </div>
 </section>
 
@@ -165,7 +207,7 @@
     <div class="section-heading"><h2 id="solutions-heading">Life doesn’t stop at your doorstep</h2><p>For the next chapter, the next decision, and the next big idea.</p></div>
     <div class="solutions-grid">
       <article class="solution-card solution-card--loans" id="loans">
-        <div class="solution-card__copy"><h3>A little backing<br />for your big plans.</h3><p>Explore personal, home, and business loan enquiries.</p><ul class="topic-list"><li>Personal loans</li><li>Home loans</li><li>Business loans</li></ul><a class="text-link" href="mailto:contact@eazily.online?subject=Loan%20enquiry">Explore your options <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a><small>Eligibility, rates, and approval are decided by the lender.</small></div>
+        <div class="solution-card__copy"><h3>A little backing<br />for your big plans.</h3><p>Explore personal, home, and business loan enquiries.</p><ul class="topic-list"><li>Personal loans</li><li>Home loans</li><li>Business loans</li></ul><a class="text-link" href="mailto:contact@eazily.online?subject=Loan%20enquiry">Ask about loan options <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a><small>Eligibility, rates, and approval are decided by the lender.</small></div>
         <picture class="solution-card__image"><source srcset="assets/images/people/loan-advisor.webp" type="image/webp"/><img src="assets/images/people/loan-advisor.png" width="628" height="628" alt="Loan advisor with a folder" loading="lazy"/></picture>
       </article>
       <article class="solution-card solution-card--moving" id="transportation">
@@ -186,7 +228,7 @@
 
       <section class="section section--tinted" id="how" aria-labelledby="how-heading">
   <div class="container">
-    <div class="section-heading"><h2 id="how-heading">Find the help. Work out the details.</h2><p>Two steps to a clearer plan. Website enquiries go to the team, not an instant booking system.</p></div>
+    <div class="section-heading"><h2 id="how-heading">How to enquire</h2><p>Choose a service, then confirm the details with the team. This is not an instant booking system.</p></div>
     <ol class="steps-list">
       <li><span class="step-number">1</span><h3>Choose the help you need</h3><p>Search for a home service or browse loans, moving, consultations, and creator campaigns.</p><a class="text-link" href="#categories">Browse service categories</a></li>
       <li><span class="step-number">2</span><h3>Confirm the details with the team</h3><p>Email your location and requirements. Ask about availability, the scope of work, and pricing before proceeding.</p><a class="text-link" href="mailto:contact@eazily.online">Email your requirements</a></li>
@@ -204,11 +246,11 @@
       <h2 id="partner-heading">You do great work.<br />Let’s help it go further.</h2>
       <p>For skilled professionals, consultants, and service teams. Bring your expertise to the Eazily partner community.</p>
       <ul class="check-list">
-        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Showcase your services and expertise</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Manage enquiries, bookings, and availability</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Keep track of earnings and business activity</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Tell the team about your services and expertise</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Ask about partner tools and eligibility</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Get the onboarding requirements for your category</li>
       </ul>
-      <div class="button-group"><a class="button button--primary" href="mailto:partners@eazily.online?subject=Partner%20onboarding%20enquiry">Ask about joining</a><a class="text-link" href="https://admin.eazily.online">Staff workspace</a></div>
+      <div class="button-group"><a class="button button--primary" href="mailto:partners@eazily.online?subject=Partner%20onboarding%20enquiry">Enquire about becoming a partner</a></div>
       <p class="small-note">Email your service category and location. The team will explain the onboarding requirements.</p>
     </div>
   </div>
@@ -217,14 +259,16 @@
       <section class="section section--support" id="support" aria-labelledby="support-heading">
   <div class="container support-layout">
     <div class="support-copy"><h2 id="support-heading">Bhopal is home.<br />Helping is what we do.</h2><p>Not sure which service fits? Start with a conversation. Share what you need, and the team can help you understand the options.</p><a class="button button--secondary" href="mailto:contact@eazily.online"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Talk to the team</a></div>
-    <div class="support-details"><div><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><p><b>Starting local</b><span>Bhopal, Madhya Pradesh. Coverage varies by service.</span></p></div><div><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg><p><b>Real questions. Human answers.</b><a href="mailto:contact@eazily.online">contact@eazily.online</a></p></div></div>
-    <picture class="support-portrait"><source srcset="assets/images/people/customer-support-agent.webp" type="image/webp"/><img src="assets/images/people/customer-support-agent.png" width="628" height="628" alt="Eazily support representative wearing a headset" loading="lazy"/></picture>
+    <div class="support-contact-card">
+      <picture class="support-portrait"><source srcset="assets/images/people/customer-support-agent.webp" type="image/webp"/><img src="assets/images/people/customer-support-agent.png" width="628" height="628" alt="Customer support illustration" loading="lazy"/></picture>
+      <div class="support-details"><div><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><p><b>Starting local</b><span>Bhopal, Madhya Pradesh. Coverage varies by service.</span></p></div><div><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg><p><b>Service and availability enquiries</b><a href="mailto:contact@eazily.online">contact@eazily.online</a></p></div></div>
+    </div>
   </div>
 </section>
 
       <section class="section" id="faq" aria-labelledby="faq-heading">
   <div class="container faq-layout">
-    <div class="section-heading"><h2 id="faq-heading">A few things<br />you might be wondering</h2><p>Good decisions start with clear answers.</p><a class="text-link" href="mailto:contact@eazily.online">Ask another question <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></div>
+    <div class="section-heading"><h2 id="faq-heading">Questions before<br />you enquire?</h2><p>Availability, pricing, and the customer app, explained.</p><a class="text-link" href="mailto:contact@eazily.online">Ask another question <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></div>
     <div class="faq-list">
       <details open><summary>Can I book a service on this website?</summary><p>This website helps you explore services and send enquiries. Contact the team to confirm availability and next steps. Customer app booking is coming soon.</p></details>
       <details><summary>Where is Eazily available?</summary><p>Eazily is starting with Bhopal. Coverage depends on the service and your location. Include your address or locality when you enquire.</p></details>
@@ -239,10 +283,11 @@
       <section class="section section--app" id="app" aria-labelledby="app-heading">
   <div class="container app-banner">
     <picture class="app-banner__phone"><source srcset="assets/images/services/app-download-phone.webp" type="image/webp"/><img src="assets/images/services/app-download-phone.png" width="628" height="628" alt="Phone displaying Eazily branding" loading="lazy"/></picture>
-    <div class="app-banner__copy"><h2 id="app-heading">Your everyday.<br />Soon, one tap away.</h2><p>The Eazily customer app is coming soon. Be in the know when it’s ready.</p>
-      <form class="waitlist-form" id="waitlist-form" hidden><label for="waitlist-email">Get the app launch update</label><div class="waitlist-form__row"><input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" aria-describedby="waitlist-privacy waitlist-note" required/><button class="button button--light" type="submit">Notify me</button></div></form>
-      <p class="privacy-note" id="waitlist-privacy">Your email is used for Eazily app launch updates.</p>
+    <div class="app-banner__copy"><h2 id="app-heading">Hear when the<br />Eazily app launches.</h2><p>The customer app is coming soon. Get an update when it’s ready.</p>
+      <form class="waitlist-form" id="waitlist-form" hidden><label for="waitlist-email">Get the app launch update</label><div class="waitlist-form__row"><input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Your email address" aria-describedby="waitlist-privacy waitlist-note" required/><button class="button button--primary" type="submit">Notify me</button></div></form>
+      <p class="privacy-note" id="waitlist-privacy" hidden>Your email is used for Eazily app launch updates. <a id="waitlist-policy" hidden>Read the Privacy Policy</a></p>
       <p class="form-message" id="waitlist-note" role="status" hidden></p>
+      <p class="signup-unavailable" id="waitlist-unavailable" hidden>Online signup is being prepared. <a href="mailto:contact@eazily.online?subject=Customer%20app%20launch">Email the team about launch updates</a>.</p>
       <noscript><p>Email <a href="mailto:contact@eazily.online">contact@eazily.online</a> to ask about the app launch.</p></noscript>
     </div>
   </div>
@@ -251,9 +296,9 @@
     </main>
     <footer class="site-footer" id="contact">
   <div class="container footer-grid">
-    <div class="footer-brand"><a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily"/></a><p>For your home, your plans,<br />and everything in between.</p><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> Starting with Bhopal, India</span></div>
+    <div class="footer-brand"><a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" loading="lazy"/></a><p>For your home, your plans,<br />and everything in between.</p><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> Starting with Bhopal, India</span></div>
     <div class="footer-column"><h2>Explore Eazily</h2><a href="#services">Home services</a><a href="#loans">Loans</a><a href="#transportation">Moving &amp; transport</a><a href="#consultation">Expert consultation</a><a href="#influencers">Influencer marketing</a></div>
-    <div class="footer-column"><h2>Make a start</h2><a href="#how">How it works</a><a href="#professionals">Become a partner</a><a href="#app">Customer app</a><a href="#faq">Common questions</a><a href="https://admin.eazily.online">Staff login</a></div>
+    <div class="footer-column"><h2>Make a start</h2><a href="#how">How it works</a><a href="#professionals">Become a partner</a><a href="#app">Customer app</a><a href="#faq">Common questions</a><a href="https://admin.eazily.online">Staff login</a><a id="footer-privacy" hidden>Privacy Policy</a></div>
     <div class="footer-column"><h2>Let’s talk</h2><a href="mailto:contact@eazily.online">contact@eazily.online</a><a href="mailto:partners@eazily.online">partners@eazily.online</a><p>Service availability and pricing<br />are confirmed on enquiry.</p></div>
   </div>
   <div class="container footer-bottom"><span>© <span id="year">2026</span> Eazily. All rights reserved.</span><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a></div>

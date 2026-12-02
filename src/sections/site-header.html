@@ -1,26 +1,39 @@
 <header class="site-header" id="top">
   <div class="container site-header__inner">
-    <a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" /></a>
+    <a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" loading="lazy" /></a>
     <nav class="desktop-navigation" aria-label="Main navigation">
       <a class="is-current" href="#top" aria-current="page">Home</a>
-      <a href="#categories">Services</a>
+      <details class="services-dropdown">
+        <summary>Services <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+        <div class="services-dropdown__panel">
+          <a href="#categories">All service categories</a>
+          <a href="#services">Home Services</a>
+          <a href="#loans">Loans</a>
+          <a href="#transportation">Transportation</a>
+          <a href="#consultation">Consultation</a>
+          <a href="#influencers">Influencer Marketing</a>
+        </div>
+      </details>
       <a href="#loans">Loans</a>
-      <a href="#transportation">Moving</a>
+      <a href="#transportation">Transportation</a>
       <a href="#consultation">Consultation</a>
-      <a href="#influencers">For brands</a>
-      <a href="#professionals">For professionals</a>
+      <a href="#influencers">Influencers</a>
+      <a href="#professionals">For Professionals</a>
     </nav>
     <div class="site-header__actions">
-      <a class="staff-login" href="https://admin.eazily.online">Staff login</a>
-      <a class="button button--primary button--compact" href="#app"><span class="label-wide">Get launch updates</span><span class="label-narrow">App updates</span></a>
+      <a class="header-search" href="#service-query" data-focus-search aria-label="Search for a service"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></a>
+      <a class="button header-customer-access" href="#app"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>Customer app <small>Coming soon</small></span></a>
+      <a class="button button--primary button--compact header-download" href="#app">Get launch updates</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
   <nav class="mobile-navigation" id="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="#categories">All services</a><a href="#services">Home services</a>
-    <a href="#loans">Loans</a><a href="#transportation">Moving</a>
-    <a href="#consultation">Consultation</a><a href="#influencers">For brands</a>
-    <a href="#professionals">For professionals</a><a href="#faq">Common questions</a>
-    <a href="https://admin.eazily.online">Staff login</a><a href="#contact">Contact</a>
+    <a href="#loans">Loans</a><a href="#transportation">Transportation</a>
+    <a href="#consultation">Consultation</a><a href="#influencers">Influencers</a>
+    <a href="#professionals">For Professionals</a><a href="#faq">Common questions</a>
+    <a href="#app">Customer app (coming soon)</a><a href="#app">Get launch updates</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <noscript><nav class="no-script-navigation" aria-label="Services navigation without JavaScript"><a href="#services">Home Services</a><a href="#loans">Loans</a><a href="#transportation">Transportation</a><a href="#consultation">Consultation</a><a href="#influencers">Influencers</a><a href="#professionals">For Professionals</a><a href="#app">Customer app (coming soon)</a><a href="#contact">Contact</a></nav></noscript>
 </header>

@@ -20,6 +20,8 @@ assets/css/tokens.css            Brand and design tokens
 assets/css/base.css              Reset, typography, containers, focus
 assets/css/components.css        Reusable buttons, cards, forms, navigation
 assets/css/home.css              Homepage section compositions
+assets/css/eazily-unslop.css     Colourful lower-page brand refresh and interactions
+assets/css/first-screen.css      Client mockup header, hero, cards, and dormant stats band; loaded last
 assets/js/main.js                Controller initialization
 assets/js/site-navigation.js     Responsive menu and keyboard handling
 assets/js/service-discovery.js   Search, filters, and result announcements
@@ -102,3 +104,20 @@ Only rerun this script when artwork changes; it is not part of normal deployment
 
 The artwork is campaign illustration, not evidence of real staff identities,
 customer endorsements, or fulfilled bookings. Product truth is in `PRODUCT.md`.
+
+## Client mockup first screen
+
+`first-screen.css` follows the supplied reference for the compact white header,
+lavender hero, pill controls, static chips, and pastel service cards. The rest
+of the homepage retains the existing sections and assets. `src/sections/` remains
+the source of truth; `scripts/build-site.py` regenerates `index.html`.
+
+Services uses native disclosure with keyboard and no-JavaScript behavior.
+The customer login and download links both go to the coming-soon launch list.
+The location selector lists only Bhopal. The original assurance content is kept
+below the service catalogue.
+
+`#platform-stats` is intentionally hidden. Its four figures are `<!-- REAL DATA -->`
+markers, not the mockup's invented metrics. Keep it hidden until actual figures
+and the source/definition of each metric have been approved.
+See `docs/first-screen-implementation.md` for the control and claim inventory.

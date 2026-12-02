@@ -1,0 +1,204 @@
+/* Eazily colourful refresh, loaded after home.css.
+   Service-specific colour, supplied people imagery, and quiet navigation.
+   Builds on the owner's warm refresh; preserves contrast and mobile reflow. */
+:root {
+  --ez-paper: #fffdfb;
+  --ez-raised: #ffffff;
+  --ez-tint: #f8f5fc;
+  --ez-line: rgba(42, 37, 48, 0.1);
+  --ez-line-hover: rgba(42, 37, 48, 0.28);
+  --ez-text: #2a2530;
+  --ez-text-2: #5b5361;
+  --ez-text-3: #6a6270;
+  --ez-accent: #7517b8;
+  --ez-accent-ink: #5f1296;
+  --ez-control: #8a7a95;
+  --ez-location: #2f8f5b;
+  --ez-violet: #efe4fc;
+  --ez-mint: #e6f5ec;
+  --ez-peach: #ffeddf;
+  --ez-sky: #e8f2fc;
+  --ez-rose: #fbe5f0;
+  --ez-butter: #fff4d6;
+  --ez-green-ink: #236348;
+  --ez-orange-ink: #9c411d;
+  --ez-blue-ink: #285f91;
+  --ez-pink-ink: #9e285d;
+  --ez-gold-ink: #76540c;
+  --ez-panel: #42116f;
+  --ez-panel-muted: #e9d9f7;
+  --ez-hover-shadow: 0 8px 24px rgba(42, 37, 48, 0.09);
+  --ez-motion-fast: 150ms;
+  --ez-motion-card: 220ms;
+  --ez-transparent: transparent;
+  --ez-r-control: 10px;
+  --ez-r-card: 20px;
+  --ez-ease: cubic-bezier(0.2, 0, 0, 1);
+  --color-page: var(--ez-paper);
+  --color-surface: var(--ez-raised);
+  --color-subtle: var(--ez-tint);
+  --color-ink: var(--ez-text);
+  --color-muted: var(--ez-text-2);
+  --color-brand: var(--ez-accent);
+  --color-brand-hover: var(--ez-accent-ink);
+  --color-control: var(--ez-control);
+  --color-border: var(--ez-line);
+  --color-focus: var(--ez-accent);
+  --radius-control: var(--ez-r-control);
+  --radius-card: var(--ez-r-card);
+}
+
+.section { padding-block: clamp(48px, 7vw, 88px); }
+.section--categories { padding-block: 40px 48px; }
+.category-grid, .services-grid, .service-spotlights { gap: 16px; }
+.solutions-grid { gap: 24px; }
+
+body { background: var(--ez-paper); color: var(--ez-text); }
+.site-header, .site-footer { background: var(--ez-paper); }
+.section--tinted, .section--support, .section--app { background: var(--ez-tint); }
+.category-card, .spotlight-card, .service-card, .solution-card, .assurance-strip,
+.faq-list details, .waitlist-form input {
+  --tile: var(--ez-raised);
+  background-color: var(--tile);
+  background-image: none;
+  border: 1px solid var(--ez-line);
+  border-radius: var(--ez-r-card);
+  box-shadow: none;
+}
+.service-card, .faq-list details { border-radius: var(--ez-r-control); }
+.hero__reassurance .icon, .service-card > .icon, .assurance-strip .icon { color: var(--ez-text-2); }
+.category-card__icon, .check-list .icon, .footer-brand .icon, .step-number { color: var(--ez-text-2); }
+.filter-button.is-active { background: var(--ez-accent); border-color: var(--ez-accent); color: var(--ez-raised); }
+.section p, .service-card p, .solution-card small, .hero__description { color: var(--ez-text-2); }
+.solution-card small, .privacy-note, .small-note, .catalogue-heading span { color: var(--ez-text-3); }
+
+/* Category colours describe different services rather than decorating the chrome. */
+.category-card--home { --tile: var(--ez-violet); --tile-ink: var(--ez-accent-ink); }
+.category-card--loans { --tile: var(--ez-mint); --tile-ink: var(--ez-green-ink); }
+.category-card--moving { --tile: var(--ez-peach); --tile-ink: var(--ez-orange-ink); }
+.category-card--advice { --tile: var(--ez-butter); --tile-ink: var(--ez-gold-ink); }
+.category-card--brands { --tile: var(--ez-rose); --tile-ink: var(--ez-pink-ink); }
+.category-card { border-color: var(--ez-transparent); }
+.category-card__icon { color: var(--tile-ink); }
+.spotlight-card--ac { --tile: var(--ez-sky); }
+.spotlight-card--clean { --tile: var(--ez-mint); }
+.spotlight-card--plumb { --tile: var(--ez-peach); }
+.spotlight-card { border-color: var(--ez-transparent); }
+.solution-card--loans { --tile: var(--ez-mint); }
+.solution-card--moving { --tile: var(--ez-peach); }
+.solution-card--advice { --tile: var(--ez-butter); }
+.solution-card--brands { --tile: var(--ez-rose); }
+.solution-card { border-color: var(--ez-transparent); }
+.assurance-strip { --tile: var(--ez-tint); }
+.assurance-strip .icon, .hero__reassurance .icon, .check-list .icon { color: var(--ez-accent); }
+.step-number { background: var(--ez-violet); border-color: var(--ez-transparent); color: var(--ez-accent-ink); }
+.partner-visual { background: var(--ez-butter); }
+.partner-visual__caption { box-shadow: none; border: 1px solid var(--ez-line); }
+.service-card__link > .icon { box-sizing: content-box; padding: 8px; width: 26px; height: 26px; border-radius: 12px; background: var(--ez-violet); color: var(--ez-accent-ink); }
+.service-card[data-group="home"] .service-card__link > .icon { background: var(--ez-mint); color: var(--ez-green-ink); }
+.service-card[data-group="appliances"] .service-card__link > .icon { background: var(--ez-sky); color: var(--ez-blue-ink); }
+.desktop-navigation .is-current { text-decoration: underline; text-underline-offset: 8px; }
+
+.button--primary {
+  background: var(--ez-accent);
+  background-image: none;
+  color: var(--ez-raised);
+  box-shadow: none;
+  border-radius: var(--ez-r-control);
+}
+.button--primary:hover { background: var(--ez-accent-ink); }
+.text-link {
+  color: var(--ez-accent-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ez-transparent);
+}
+.text-link:hover { text-decoration-color: currentColor; }
+
+.text-link .icon { display: none; }
+.category-card .round-arrow { display: grid; color: var(--tile-ink); background: var(--ez-raised); }
+.service-card > a .icon { color: var(--ez-text-3); }
+.category-card:hover h3, .spotlight-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+h1, h2, h3, .step-number { font-weight: 600; letter-spacing: 0; text-transform: none; }
+.hero h1, .section-heading h2 { letter-spacing: -0.025em; }
+.topic-list li, .catalogue-heading span, .footer-column h2 { text-transform: none; letter-spacing: 0; }
+.topic-list { column-gap: 0; }
+.topic-list li { background: var(--ez-transparent); border: 0; border-radius: 0; padding: 0; color: var(--ez-text-2); }
+.topic-list li + li::before { content: ", "; margin-inline: 0; color: var(--ez-text-3); }
+p, li { max-width: 68ch; }
+
+/* Static location marker, not a claim about online status or live availability. */
+.service-search__location .icon { display: none; }
+.service-search__location::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ez-location);
+  display: inline-block;
+}
+
+a, button, summary, .category-card, .spotlight-card, .service-card, input {
+  transition: color var(--ez-motion-fast) var(--ez-ease), background-color var(--ez-motion-fast) var(--ez-ease),
+    border-color var(--ez-motion-fast) var(--ez-ease), transform var(--ez-motion-fast) var(--ez-ease);
+}
+.category-card:hover, .spotlight-card:hover, .service-card:hover { transform: none; border-color: var(--ez-line-hover); }
+button:not(:disabled):active, .button:active { transform: scale(0.98); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ez-accent); outline-offset: 3px;
+}
+a, button, summary, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Existing section selectors are more specific than the general colour rules. */
+.app-banner {
+  background: var(--ez-panel);
+  color: var(--ez-raised);
+  border: 1px solid var(--ez-panel);
+  border-radius: 28px;
+  box-shadow: none;
+}
+.app-banner__copy > p:not(.form-message):not(.privacy-note) { color: var(--ez-panel-muted); }
+.app-banner a { color: var(--ez-raised); }
+.app-banner .form-message, .app-banner .privacy-note { color: var(--ez-panel-muted); }
+.app-banner noscript p { color: var(--ez-panel-muted); }
+.app-banner :focus-visible { outline-color: var(--ez-raised); }
+.app-banner .button--primary { background: var(--ez-raised); color: var(--ez-accent-ink); }
+.app-banner .button--primary:hover { background: var(--ez-violet); }
+.waitlist-form input { border-color: var(--ez-control); border-radius: var(--ez-r-control); color: var(--ez-text); }
+.faq-list { border: 0; display: grid; gap: 12px; }
+.faq-list details { padding: 16px 24px; }
+.faq-list details[open] { background: var(--ez-tint); }
+.faq-list summary::after { color: var(--ez-accent); }
+
+/* One small response to an intentional hover; no scroll or looping animation. */
+.category-card picture, .spotlight-card picture {
+  transition: transform var(--ez-motion-card) var(--ez-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover, .spotlight-card:hover { box-shadow: var(--ez-hover-shadow); }
+  .category-card:hover picture, .spotlight-card:hover picture { transform: translateY(-4px); }
+}
+
+@media (max-width: 760px) {
+  .button, .menu-toggle, .mobile-navigation a, .service-card__action { min-height: 44px; min-width: 44px; }
+  .services-grid, .category-grid, .service-spotlights, .solutions-grid { grid-template-columns: minmax(0, 1fr); }
+  .category-grid > .category-card,
+  .category-grid > .category-card:nth-last-child(-n+2),
+  .solutions-grid > .solution-card { grid-column: 1 / -1; }
+  body { overflow-x: clip; }
+}
+@media (min-width: 560px) and (max-width: 760px) {
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-grid > .category-card,
+  .category-grid > .category-card:nth-last-child(-n+2) { grid-column: auto; }
+  .category-grid > .category-card:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  button:not(:disabled):active, .button:active { transform: none; }
+  .category-card:hover picture, .spotlight-card:hover picture { transform: none; }
+}

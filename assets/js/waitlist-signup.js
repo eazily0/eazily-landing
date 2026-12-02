@@ -13,8 +13,31 @@ export function initializeWaitlist(document, window) {
   const form = document.getElementById('waitlist-form');
   const note = document.getElementById('waitlist-note');
   const emailInput = document.getElementById('waitlist-email');
+  const unavailable = document.getElementById('waitlist-unavailable');
   if (!form || !note || !emailInput) return;
-  form.hidden = false;
+  const config = window.EAZILY_CONFIG || null;
+  const url = String(config?.waitlistPrivacyUrl || '').trim();
+  let privacyUrl = null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:') privacyUrl = parsed.href;
+  } catch { privacyUrl = null; }
+  if (!privacyUrl) {
+    form.hidden = true;
+    if (unavailable) {
+      unavailable.hidden = false;
+      unavailable.setAttribute('tabindex', '-1');
+      unavailable.focus();
+    }
+    return;
+  }
+  const privacyLink = document.getElementById('waitlist-policy');
+  if (privacyLink) {
+    privacyLink.href = privacyUrl;
+    privacyLink.hidden = false;
+  }
+  const privacyNote = document.getElementById('waitlist-privacy');
+  if (privacyNote) privacyNote.hidden = false;
   let sending = false;
   function message(text) {
     note.textContent = text;

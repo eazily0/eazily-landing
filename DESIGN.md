@@ -36,6 +36,53 @@ FAQ, and app compositions. Motion 1: interaction feedback only, no scroll choreo
 The two-step process reflects actual website behavior: choose a service, then
 email the team to confirm availability and pricing.
 
+## Owner-supplied warm-paper refresh
+
+The latest direction is `assets/css/eazily-unslop.css`, loaded after `home.css`.
+It supersedes the earlier pastel card surfaces: paper and warm neutral backgrounds,
+white cards, neutral icons, and violet primary actions and links. The hero and
+supplied character artwork retain their colour. Heading weight stays 600 with
+normal tracking, controls use 8px corners, and cards use 14px corners.
+
+Compatibility adaptations: card overlays use the same white as their new surface;
+the app signup panel is white with dark text and a violet primary action; inputs
+retain a visible control border; mobile category spans reset to the single-column
+grid; the static Bhopal dot is not an availability or online-state indicator.
+Declared warm-surface text and input-border contrast is covered by regression tests.
+
+## Latest direction: colourful and engaging
+
+The owner subsequently requested more colour and engagement. The same final
+stylesheet now uses service-specific violet, mint, peach, sky, butter, and rose
+surfaces around the supplied imagery. Navigation and catalogue rows stay quiet;
+the app-launch panel is deep violet with high-contrast white text.
+The signup action inverts to a white button inside that dark panel.
+
+Category arrows make the card action apparent. Selected filters use violet plus
+an underline and aria-pressed. Service-group icons receive matching tinted fields.
+On fine-pointer hover, category and spotlight artwork rises by 4px to acknowledge
+the link; this is disabled for reduced motion. No automatic or looping effects
+were added. The category grid has explicit single-, two-, and multi-column states.
+Contrast tests read the actual colour tokens instead of checking stale literals.
+
+## Current first-screen authority: supplied client mockup
+
+The subsequent build brief explicitly fixes the first-screen layout, type, pill
+controls, lavender wash, and pastel categories. `first-screen.css` loads last
+and scopes that direction to the header, hero, category cards, and optional stats.
+The lower sections retain the previous colourful system and their content.
+
+The local pill reads Starting in Bhopal. Header height targets 60px and the
+desktop hero targets 330px. Manrope headings use 800 in these reference sections.
+The desktop category row has five equal tiles; intermediate widths reflow and
+390px uses two columns. Pill shapes and gradients here are an explicit owner
+instruction, not a generic anti-slop rule to override.
+
+The four floating hero chips are static and use factual enquiry/service wording,
+not unconfirmed verification or safety claims. The stats band is authored but
+hidden, with four REAL DATA source comments. It must not be enabled without
+approved numbers and metric definitions.
+
 ## Quality gates
 
 - One H1; every section references a real heading.

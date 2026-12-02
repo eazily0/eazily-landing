@@ -72,6 +72,12 @@ class SiteChecks(unittest.TestCase):
         waitlist = next(attrs for tag, attrs in self.page.tags if attrs.get("id") == "waitlist-form")
         self.assertIn("hidden", waitlist)
         self.assertIn("<noscript>", self.text)
+        privacy = next(attrs for _, attrs in self.page.tags if attrs.get("id") == "waitlist-privacy")
+        self.assertIn("hidden", privacy)
+        unavailable = next(attrs for _, attrs in self.page.tags if attrs.get("id") == "waitlist-unavailable")
+        self.assertIn("hidden", unavailable)
+        policy = next(attrs for _, attrs in self.page.tags if attrs.get("id") == "waitlist-policy")
+        self.assertIn("hidden", policy)
 
     def test_source_pngs_and_webp_derivatives(self):
         manifest = json.loads((ROOT / "assets/images/image-manifest.json").read_text())
@@ -91,19 +97,48 @@ class SiteChecks(unittest.TestCase):
 
     def test_mobile_menu_is_visibly_labelled(self):
         self.assertIn('class="menu-toggle__label">Menu</span>', self.text)
-        self.assertIn('class="label-narrow">App updates</span>', self.text)
+        self.assertIn('class="menu-toggle__lines"', self.text)
+        self.assertIn('class="no-script-navigation"', self.text)
         self.assertNotIn("—", self.text)
 
     def test_css_layers_and_reduced_motion(self):
         css_files = list((ROOT / "assets/css").glob("*.css"))
-        self.assertEqual(len(css_files), 4)
+        self.assertEqual(len(css_files), 6)
         for file in css_files:
             css = file.read_text()
             self.assertEqual(css.count("{"), css.count("}"), file.name)
             self.assertNotIn("transition:all", css)
-            if file.name != "tokens.css":
+            if file.name not in ("tokens.css", "eazily-unslop.css", "first-screen.css"):
                 self.assertNotRegex(css, r"#[0-9a-fA-F]{3,8}\b")
         self.assertIn("prefers-reduced-motion", (ROOT / "assets/css/base.css").read_text())
+
+    def test_reference_layer_loads_last_and_keeps_mobile_spans_explicit(self):
+        styles = [attrs["href"] for tag, attrs in self.page.tags if tag == "link" and attrs.get("rel") == "stylesheet"]
+        self.assertEqual(styles[-1], "assets/css/first-screen.css")
+        self.assertLess(styles.index("assets/css/eazily-unslop.css"), len(styles) - 1)
+        reference = (ROOT / styles[-1]).read_text(encoding="utf-8")
+        self.assertIn(".section--categories .category-card:nth-last-child(-n+2)", reference)
+        self.assertIn("grid-column: 1 / -1", reference)
+        self.assertIn(".app-banner :focus-visible", (ROOT / "assets/css/eazily-unslop.css").read_text())
+
+    def test_colourful_refresh_text_and_form_contrast(self):
+        css = (ROOT / "assets/css/eazily-unslop.css").read_text()
+        palette = dict(re.findall(r"(--ez-[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})", css))
+        surfaces = ("paper", "raised", "tint", "violet", "mint", "peach", "sky", "rose", "butter")
+        for surface in surfaces:
+            for ink in ("text", "text-2", "text-3", "accent", "accent-ink"):
+                self.assertGreaterEqual(contrast(palette["--ez-" + ink], palette["--ez-" + surface]), 4.5, f"{ink} on {surface}")
+        for ink, surface in (("green-ink", "mint"), ("orange-ink", "peach"), ("blue-ink", "sky"), ("pink-ink", "rose"), ("gold-ink", "butter")):
+            self.assertGreaterEqual(contrast(palette["--ez-" + ink], palette["--ez-" + surface]), 4.5)
+        for ink in ("raised", "panel-muted"):
+            self.assertGreaterEqual(contrast(palette["--ez-" + ink], palette["--ez-panel"]), 4.5)
+        self.assertGreaterEqual(contrast(palette["--ez-control"], palette["--ez-raised"]), 3)
+
+    def test_colourful_feedback_remains_optional_motion(self):
+        css = (ROOT / "assets/css/eazily-unslop.css").read_text()
+        self.assertIn("(hover: hover) and (pointer: fine)", css)
+        self.assertIn(".category-card:hover picture, .spotlight-card:hover picture { transform: none; }", css)
+        self.assertNotIn("animation: infinite", css)
 
     def test_brand_and_body_contrast(self):
         surfaces = ["#ffffff", "#f8f6fa", "#f0e6f9", "#eaf6ef", "#fff0e6", "#fff7dc", "#fcebf3"]
@@ -114,6 +149,46 @@ class SiteChecks(unittest.TestCase):
         self.assertGreaterEqual(contrast("#ffffff", "#7517b8"), 4.5)
         self.assertGreaterEqual(contrast("#efe0fa", "#7517b8"), 4.5)
         self.assertGreaterEqual(contrast("#8a7a95", "#ffffff"), 3)
+
+    def test_reference_statistics_remain_hidden_and_unsourced_claims_absent(self):
+        stats = next(attrs for _, attrs in self.page.tags if attrs.get("id") == "platform-stats")
+        self.assertIn("hidden", stats)
+        self.assertEqual(self.text.count("<!-- REAL DATA -->"), 4)
+        for claim in ("50,000+", "10,000+", "25+", "4.8/5", "Verified Experts", "Safe &amp; Reliable", "Verified Professionals", "Quick &amp; Easy Booking", "India's All-in-One"):
+            self.assertNotIn(claim, self.text)
+        self.assertIn("Starting in Bhopal", self.text)
+        self.assertIn("Quote before work starts", self.text)
+
+    def test_reference_header_controls_have_real_destinations(self):
+        header = (ROOT / "src/sections/site-header.html").read_text()
+        self.assertIn('<details class="services-dropdown">', header)
+        self.assertIn('href="#service-query" data-focus-search', header)
+        self.assertIn("Customer app", header)
+        self.assertIn("Coming soon", header)
+        self.assertIn("Get launch updates", header)
+        self.assertNotIn("admin.eazily.online", header)
+        self.assertNotIn("icon-bell", header)
+        self.assertNotIn("Login / Sign Up", header)
+        self.assertNotIn("Download App", header)
+
+    def test_reference_media_priority(self):
+        images = [attrs for tag, attrs in self.page.tags if tag == "img"]
+        priority = [attrs for attrs in images if attrs.get("fetchpriority") == "high"]
+        self.assertEqual(len(priority), 1)
+        self.assertIn("hero", priority[0]["src"])
+        self.assertNotEqual(priority[0].get("loading"), "lazy")
+        for attrs in images:
+            if attrs not in priority:
+                self.assertEqual(attrs.get("loading"), "lazy")
+
+    def test_reference_gradient_and_card_contrast(self):
+        css = (ROOT / "assets/css/first-screen.css").read_text()
+        palette = dict(re.findall(r"(--mock-[a-z-]+):\s*(#[0-9a-fA-F]{6})", css))
+        for name in ("purple", "purple-light", "purple-deep"):
+            self.assertGreaterEqual(contrast(palette["--mock-white"], palette["--mock-" + name]), 4.5)
+        for surface in ("lavender", "lavender-light", "mint", "peach", "yellow", "pink", "white"):
+            self.assertGreaterEqual(contrast(palette["--mock-navy"], palette["--mock-" + surface]), 4.5)
+            self.assertGreaterEqual(contrast(palette["--mock-secondary"], palette["--mock-" + surface]), 4.5)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
