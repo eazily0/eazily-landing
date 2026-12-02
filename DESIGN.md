@@ -85,6 +85,41 @@ approved numbers and metric definitions.
 
 ## Quality gates
 
+### Follow-up polish
+
+Latest owner correction supersedes the dropdown experiment: use flat navigation
+with Home, Home services, Loans, Transportation, Consultation, Influencers, and
+For Professionals. Each destination appears once in each responsive navigation.
+There is no Services dropdown. Customer-app status belongs inside the single
+launch-updates action, not a second link to the same section. Mobile includes
+the same core destinations plus FAQ, launch updates, and contact.
+
+Navigation refinement: use a quiet lavender current-page state, consistent
+44px targets and one dominant launch-update action. Services opens a compact
+two-column disclosure with an all-services overview, rather than a long list.
+Native details semantics remain; Escape, outside click, destination selection,
+and keyboard focus leaving the disclosure close it. Mobile navigation includes
+Home and retains all existing destinations. Desktop sticky offset is 72px;
+the mobile header stays 64px.
+
+The screenshot-led hero refinement blends the supplied scene into the lavender
+background with a horizontal mask instead of displaying a hard rectangular edge.
+The portrait fills the right side, anchored top-right to retain the face and phone.
+Duplicate floating badges are removed; the location pill and two-column enquiry
+reassurance remain. Search has a restrained maximum width. On mobile the image
+returns to its separate, unmasked panel. No generated imagery or new claims.
+
+Whole-row catalogue links keep their full width at tablet and phone breakpoints;
+the retired fixed-size arrow rules must not shrink them. Spotlight text and artwork
+use separate grid columns. Mobile solution cards place artwork below the copy,
+and the partner caption sits below, rather than over, its portrait. Retain the
+purple/pastel palette and all existing enquiry destinations.
+
+Signup initialization must not move focus or scroll visitors to the footer.
+The form is explicitly revealed only after the approved HTTPS policy is configured;
+that policy is also linked in the footer. Browser-based visual checks remain pending
+when BrowserOS tools are not connected.
+
 - One H1; every section references a real heading.
 - All supplied illustrations use real image files and retain their PNG originals.
 - Image dimensions reserve layout space; below-fold images load lazily.

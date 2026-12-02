@@ -43,6 +43,9 @@ function fixture() {
   dropdown.children.summary = new Element();
   const searchTrigger = new Element();
   ids['mobile-menu'].hidden = true;
+  ids['footer-privacy'] = new Element();
+  ids['footer-privacy'].hidden = true;
+  ids['waitlist-form'].hidden = true;
   ids['waitlist-form'].children.button = new Element();
   ids['waitlist-email'].value = 'person@example.com';
   ids['waitlist-privacy'].hidden = true;
@@ -91,15 +94,12 @@ function fixture() {
   check(navigation.toggle.attributes['aria-expanded'] === 'true', 'Menu expansion is exposed');
   await navigation.document.fire('keydown', { key: 'Escape' });
   check(navigation.ids['mobile-menu'].hidden && navigation.toggle.focused, 'Escape closes and restores focus');
-  navigation.dropdown.open = true;
-  await navigation.document.fire('keydown', { key: 'Escape' });
-  check(!navigation.dropdown.open && navigation.dropdown.children.summary.focused, 'Escape closes services dropdown and restores focus');
-  navigation.dropdown.open = true;
-  await navigation.dropdown.fire('click', { target: { closest: () => ({}) } });
-  check(!navigation.dropdown.open, 'Selecting a services destination closes dropdown');
-  navigation.dropdown.open = true;
+  await navigation.toggle.fire('click');
   await navigation.document.fire('click', { target: new Element() });
-  check(!navigation.dropdown.open, 'Outside click closes dropdown');
+  check(navigation.ids['mobile-menu'].hidden, 'Outside click closes mobile navigation');
+  await navigation.toggle.fire('click');
+  await navigation.ids['mobile-menu'].fire('click', { target: { closest: () => ({}) } });
+  check(navigation.ids['mobile-menu'].hidden, 'Choosing a destination closes mobile navigation');
   await navigation.searchTrigger.fire('click');
   check(navigation.ids['service-query'].focused && navigation.ids['service-search'].scrolled, 'Header search focuses and reveals the service input');
 
@@ -110,12 +110,21 @@ function fixture() {
   let signup = fixture();
   initializeWaitlist(signup.document, signup.window);
   check(signup.ids['waitlist-form'].hidden && !signup.ids['waitlist-unavailable'].hidden, 'Missing privacy URL keeps form hidden and offers email contact');
-  check(signup.ids['waitlist-unavailable'].focused, 'Email fallback receives focus');
+  check(!signup.ids['waitlist-unavailable'].focused, 'Email fallback never steals focus on page load');
+  check(signup.ids['waitlist-privacy'].hidden, 'No orphan privacy note when signup is unavailable');
+  for (const url of ['http://example.com/privacy', 'javascript:alert(1)', 'not-a-url']) {
+    const invalid = fixture();
+    invalid.window.EAZILY_CONFIG = { waitlistPrivacyUrl: url };
+    initializeWaitlist(invalid.document, invalid.window);
+    check(invalid.ids['waitlist-form'].hidden && !invalid.ids['waitlist-unavailable'].hidden, 'Unsafe or invalid privacy URL cannot enable signup');
+  }
   const signupReady = fixture();
   signupReady.window.EAZILY_CONFIG = { supabaseUrl: 'https://example.supabase.co', supabaseAnonKey: 'test-public-key', waitlistPrivacyUrl: 'https://example.com/privacy' };
   initializeWaitlist(signupReady.document, signupReady.window);
   check(!signupReady.ids['waitlist-form'].hidden, 'Privacy URL enables the signup form');
   check(!signupReady.ids['waitlist-privacy'].hidden && signupReady.ids['waitlist-policy'].href === 'https://example.com/privacy', 'Privacy link is revealed with an HTTPS URL');
+  check(!signupReady.ids['footer-privacy'].hidden && signupReady.ids['footer-privacy'].href === 'https://example.com/privacy', 'Approved policy is accessible from the footer');
+  check(signupReady.ids['waitlist-unavailable'].hidden, 'Ready signup does not show the unavailable message');
   signup = signupReady;
   signup.window.fetch = async () => { throw new Error('offline'); };
   await signup.ids['waitlist-form'].fire('submit');

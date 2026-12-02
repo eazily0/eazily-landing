@@ -161,15 +161,38 @@ class SiteChecks(unittest.TestCase):
 
     def test_reference_header_controls_have_real_destinations(self):
         header = (ROOT / "src/sections/site-header.html").read_text()
-        self.assertIn('<details class="services-dropdown">', header)
+        self.assertNotIn('class="services-dropdown"', header)
         self.assertIn('href="#service-query" data-focus-search', header)
         self.assertIn("Customer app", header)
-        self.assertIn("Coming soon", header)
+        self.assertIn("coming soon", header)
         self.assertIn("Get launch updates", header)
         self.assertNotIn("admin.eazily.online", header)
         self.assertNotIn("icon-bell", header)
         self.assertNotIn("Login / Sign Up", header)
         self.assertNotIn("Download App", header)
+
+    def test_hero_polish_keeps_actions_without_artwork_badges(self):
+        hero = (ROOT / "src/sections/hero-search.html").read_text()
+        self.assertNotIn('class="hero__chips"', hero)
+        self.assertIn('id="service-search"', hero)
+        self.assertIn('id="service-query"', hero)
+        self.assertIn('type="submit"', hero)
+        self.assertIn("Starting in Bhopal", hero)
+        self.assertIn("Quote before work starts", hero)
+        css = (ROOT / "assets/css/first-screen.css").read_text()
+        self.assertIn("mask-image: linear-gradient", css)
+        self.assertIn("mask-image: none", css)
+
+    def test_navigation_does_not_repeat_destinations(self):
+        header = (ROOT / "src/sections/site-header.html").read_text()
+        for label in ("Main navigation", "Mobile navigation"):
+            navigation = re.search(r'<nav[^>]*aria-label="' + label + r'"[^>]*>(.*?)</nav>', header, re.S).group(1)
+            destinations = re.findall(r'href="([^"]+)"', navigation)
+            self.assertEqual(len(destinations), len(set(destinations)), label)
+            for destination in ("#top", "#services", "#loans", "#transportation", "#consultation", "#influencers", "#professionals"):
+                self.assertIn(destination, destinations)
+        actions = header.split('<div class="site-header__actions">')[1].split('</div>')[0]
+        self.assertEqual(actions.count('href="#app"'), 1)
 
     def test_reference_media_priority(self):
         images = [attrs for tag, attrs in self.page.tags if tag == "img"]

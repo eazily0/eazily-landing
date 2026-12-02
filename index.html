@@ -21,7 +21,10 @@
     <meta name="twitter:description" content="For your home, your next move, and everything in between." />
     <meta name="twitter:image" content="https://eazily.online/assets/images/hero/eazily-bhopal-hero-banner.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Eazily","url":"https://eazily.online/","logo":"https://eazily.online/assets/img/eazily-logo.png","email":"contact@eazily.online"}</script>
-    <link rel="icon" href="assets/img/eazily-logo.png" type="image/png" />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png" sizes="180x180" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="preload" as="font" href="assets/fonts/manrope.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="assets/images/hero/eazily-bhopal-hero-banner.webp" media="(min-width: 761px)" fetchpriority="high" />
@@ -72,17 +75,7 @@
     <a class="brand" href="#top" aria-label="Eazily home"><img src="assets/img/eazily-logo.png" width="108" height="48" alt="Eazily" loading="lazy" /></a>
     <nav class="desktop-navigation" aria-label="Main navigation">
       <a class="is-current" href="#top" aria-current="page">Home</a>
-      <details class="services-dropdown">
-        <summary>Services <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
-        <div class="services-dropdown__panel">
-          <a href="#categories">All service categories</a>
-          <a href="#services">Home Services</a>
-          <a href="#loans">Loans</a>
-          <a href="#transportation">Transportation</a>
-          <a href="#consultation">Consultation</a>
-          <a href="#influencers">Influencer Marketing</a>
-        </div>
-      </details>
+      <a href="#services">Home services</a>
       <a href="#loans">Loans</a>
       <a href="#transportation">Transportation</a>
       <a href="#consultation">Consultation</a>
@@ -91,17 +84,17 @@
     </nav>
     <div class="site-header__actions">
       <a class="header-search" href="#service-query" data-focus-search aria-label="Search for a service"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></a>
-      <a class="button header-customer-access" href="#app"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>Customer app <small>Coming soon</small></span></a>
-      <a class="button button--primary button--compact header-download" href="#app">Get launch updates</a>
+      <a class="button button--primary button--compact header-download" href="#app"><span>Get launch updates<small>Customer app coming soon</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
   <nav class="mobile-navigation" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#categories">All services</a><a href="#services">Home services</a>
+    <a href="#top">Home</a>
+    <a href="#services">Home services</a>
     <a href="#loans">Loans</a><a href="#transportation">Transportation</a>
     <a href="#consultation">Consultation</a><a href="#influencers">Influencers</a>
     <a href="#professionals">For Professionals</a><a href="#faq">Common questions</a>
-    <a href="#app">Customer app (coming soon)</a><a href="#app">Get launch updates</a>
+    <a href="#app">Get launch updates (app coming soon)</a>
     <a href="#contact">Contact</a>
   </nav>
   <noscript><nav class="no-script-navigation" aria-label="Services navigation without JavaScript"><a href="#services">Home Services</a><a href="#loans">Loans</a><a href="#transportation">Transportation</a><a href="#consultation">Consultation</a><a href="#influencers">Influencers</a><a href="#professionals">For Professionals</a><a href="#app">Customer app (coming soon)</a><a href="#contact">Contact</a></nav></noscript>
@@ -133,12 +126,6 @@
         <span><svg class="icon" aria-hidden="true"><use href="#icon-rupee"/></svg> Quote before work starts</span>
         <span><svg class="icon" aria-hidden="true"><use href="#icon-headset"/></svg> Talk to the team</span>
       </div>
-    </div>
-    <div class="hero__chips" aria-label="Local services and enquiries">
-      <span class="hero-chip hero-chip--location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Bhopal</span>
-      <span class="hero-chip hero-chip--first"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Everyday services</span>
-      <span class="hero-chip hero-chip--second"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Multiple solutions</span>
-      <span class="hero-chip hero-chip--third"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Enquire with the team</span>
     </div>
   </div>
 </section>

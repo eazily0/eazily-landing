@@ -15,6 +15,11 @@ export function initializeWaitlist(document, window) {
   const emailInput = document.getElementById('waitlist-email');
   const unavailable = document.getElementById('waitlist-unavailable');
   if (!form || !note || !emailInput) return;
+  const privacyNote = document.getElementById('waitlist-privacy');
+  const privacyLink = document.getElementById('waitlist-policy');
+  const footerPrivacy = document.getElementById('footer-privacy');
+  form.hidden = true;
+  if (privacyNote) privacyNote.hidden = true;
   const config = window.EAZILY_CONFIG || null;
   const url = String(config?.waitlistPrivacyUrl || '').trim();
   let privacyUrl = null;
@@ -26,18 +31,18 @@ export function initializeWaitlist(document, window) {
     form.hidden = true;
     if (unavailable) {
       unavailable.hidden = false;
-      unavailable.setAttribute('tabindex', '-1');
-      unavailable.focus();
     }
     return;
   }
-  const privacyLink = document.getElementById('waitlist-policy');
-  if (privacyLink) {
-    privacyLink.href = privacyUrl;
-    privacyLink.hidden = false;
+  for (const link of [privacyLink, footerPrivacy]) {
+    if (link) {
+      link.href = privacyUrl;
+      link.hidden = false;
+    }
   }
-  const privacyNote = document.getElementById('waitlist-privacy');
+  if (unavailable) unavailable.hidden = true;
   if (privacyNote) privacyNote.hidden = false;
+  form.hidden = false;
   let sending = false;
   function message(text) {
     note.textContent = text;
